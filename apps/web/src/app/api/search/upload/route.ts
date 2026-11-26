@@ -4,7 +4,7 @@ import { getAllPublicThemes } from "@/lib/theme-operations";
 
 export async function POST() {
   try {
-    console.log("Starting theme upload to Upstash Search...");
+    console.log("Starting theme upload to Upstash Redis Search...");
 
     // Get all public themes from the database
     const publicThemes = await getAllPublicThemes();
@@ -18,7 +18,7 @@ export async function POST() {
       );
     }
 
-    // Upload to Upstash Search
+    // Upload to Upstash Redis Search
     const results = await searchService.upsertThemes(publicThemes);
 
     console.log("Upload completed successfully");
