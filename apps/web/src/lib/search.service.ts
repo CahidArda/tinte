@@ -326,8 +326,12 @@ function getSearchService(): SearchService {
 
 export const searchService = new Proxy({} as SearchService, {
   get(_, prop) {
-    return (getSearchService() as unknown as Record<string, unknown>)[
+    const service = getSearchService();
+    const value = (service as unknown as Record<string, unknown>)[
       prop as string
     ];
+    // Bind methods to the real instance so state they set (the cached
+    // index creation) lands on it, not on the proxy target.
+    return typeof value === "function" ? value.bind(service) : value;
   },
 });
